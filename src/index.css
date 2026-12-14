@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AbilityConnect Design System
+   All colors HSL. Bold, accessible, joyful.
+*/
+
+@layer base {
+  :root {
+    --background: 250 40% 98%;
+    --foreground: 240 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 25% 12%;
+
+    --primary: 252 83% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 268 83% 68%;
+
+    --secondary: 250 30% 95%;
+    --secondary-foreground: 240 25% 12%;
+
+    --muted: 250 30% 96%;
+    --muted-foreground: 240 8% 45%;
+
+    --accent: 326 85% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 152 70% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 25% 12%;
+
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 25% 90%;
+    --input: 250 25% 92%;
+    --ring: 252 83% 60%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(252 83% 60%) 0%, hsl(268 83% 64%) 50%, hsl(326 85% 65%) 100%);
+    --gradient-aurora: linear-gradient(135deg, hsl(252 83% 60% / 0.95), hsl(190 95% 55% / 0.85), hsl(326 85% 65% / 0.95));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(250 40% 98%) 100%);
+    --gradient-sos: linear-gradient(135deg, hsl(0 78% 58%), hsl(14 88% 58%));
+    --gradient-mesh:
+      radial-gradient(at 20% 10%, hsl(252 83% 60% / 0.18) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsl(326 85% 65% / 0.18) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(190 95% 55% / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsl(268 83% 68% / 0.18) 0px, transparent 50%);
+
+    /* Shadows */
+    --shadow-glow: 0 20px 60px -15px hsl(252 83% 60% / 0.45);
+    --shadow-soft: 0 8px 30px -8px hsl(250 50% 30% / 0.12);
+    --shadow-elevate: 0 24px 50px -20px hsl(250 50% 30% / 0.25);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 240 30% 6%;
+    --foreground: 250 30% 96%;
+
+    --card: 240 25% 10%;
+    --card-foreground: 250 30% 96%;
+
+    --popover: 240 25% 10%;
+    --popover-foreground: 250 30% 96%;
+
+    --primary: 268 90% 70%;
+    --primary-foreground: 240 30% 6%;
+    --primary-glow: 280 95% 75%;
+
+    --secondary: 240 20% 14%;
+    --secondary-foreground: 250 30% 96%;
+
+    --muted: 240 20% 14%;
+    --muted-foreground: 250 15% 65%;
+
+    --accent: 326 90% 70%;
+    --accent-foreground: 240 30% 6%;
+
+    --success: 152 70% 50%;
+    --success-foreground: 240 30% 6%;
+
+    --warning: 38 92% 60%;
+    --warning-foreground: 240 30% 6%;
+
+    --destructive: 0 78% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 18%;
+    --input: 240 20% 16%;
+    --ring: 268 90% 70%;
+
+    --gradient-card: linear-gradient(135deg, hsl(240 25% 11%) 0%, hsl(240 25% 8%) 100%);
+    --shadow-soft: 0 8px 30px -8px hsl(0 0% 0% / 0.5);
+    --shadow-elevate: 0 24px 50px -20px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-aurora { background: var(--gradient-aurora); }
+  .gradient-sos { background: var(--gradient-sos); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevate { box-shadow: var(--shadow-elevate); }
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+  .transition-smooth { transition: all 0.4s var(--transition-smooth); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0.6); }
+  70% { box-shadow: 0 0 0 24px hsl(var(--destructive) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--destructive) / 0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 1.6s infinite; }
+.animate-fade-up { animation: fade-up 0.6s var(--transition-smooth) both; }
+.animate-scale-in { animation: scale-in 0.4s var(--transition-smooth) both; }
+.animate-blob { animation: blob 14s ease-in-out infinite; }
+
+/* Color blindness filters */
+.filter-protanopia { filter: url(#protanopia); }
+.filter-deuteranopia { filter: url(#deuteranopia); }
+.filter-tritanopia { filter: url(#tritanopia); }
+.filter-grayscale { filter: grayscale(1); }
+.filter-high-contrast { filter: contrast(1.45) saturate(1.2); }
